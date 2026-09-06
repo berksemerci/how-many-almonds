@@ -518,6 +518,19 @@ select:focus-visible {
   font-weight: 500;
 }
 
+.contact-email {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--muted);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:focus-visible {
+  outline: 2px solid var(--blue-deep);
+  outline-offset: 4px;
+}
+
 @media (max-width: 600px) {
   .page-shell {
     display: block;
