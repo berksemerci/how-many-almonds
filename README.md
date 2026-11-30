@@ -147,6 +147,7 @@ If you deploy under a different domain, update the hard-coded `https://howmanyal
 ```text
 how-many-almonds/
 ├── assets/
+│   ├── fonts/           # Self-hosted Manrope and DM Mono (OFL 1.1)
 │   ├── almonds.png      # Brand artwork, also used on the share card
 │   ├── favicon.ico      # Browser icon
 │   └── favicon-192.png  # App and home screen icon
@@ -164,7 +165,8 @@ how-many-almonds/
 - **Character counting** uses Unicode code points (`Array.from(text).length`), so emoji and most non-Latin characters count as one character each.
 - **Number formatting** uses `Intl.NumberFormat` for consistent separators and precision.
 - **Share cards** are drawn with the Canvas API. When the browser supports sharing files, the Web Share API is used; otherwise the PNG is downloaded and the share text is copied to the clipboard.
-- **Fonts** (Manrope and DM Mono) are loaded from Google Fonts. Everything else is served locally.
+- **Fonts** (Manrope and DM Mono) are self-hosted in `assets/fonts/` under the SIL Open Font License 1.1.
+- **Content Security Policy**: a `<meta>` CSP restricts scripts, styles, fonts, and images to the site's own origin. Headers such as `frame-ancestors`, HSTS, and `X-Content-Type-Options` cannot be set from HTML and should be configured on the hosting provider.
 
 ### Browser support
 
@@ -172,7 +174,7 @@ Any recent version of Chrome, Edge, Firefox, or Safari. Native file sharing is a
 
 ## Privacy
 
-All calculations run locally in the browser. Prompt text is never sent to a server, stored, or logged. The only third-party request is for the Google Fonts stylesheet and font files.
+All calculations run locally in the browser. Prompt text is never sent to a server, stored, or logged. The page makes no third-party requests: every asset, including fonts, is served from the same origin.
 
 ## Contributing
 
@@ -189,7 +191,7 @@ Have a suggestion or found a bug? [Open an issue](https://github.com/berksemerci
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The bundled fonts in `assets/fonts/` keep their own [SIL Open Font License](assets/fonts/OFL-Manrope.txt).
 
 ---
 
