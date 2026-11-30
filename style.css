@@ -57,6 +57,14 @@ select {
   text-align: center;
 }
 
+.intro-image {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin: 0 auto 10px;
+  mix-blend-mode: multiply;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -539,6 +547,10 @@ select:focus-visible {
 
   .intro {
     margin-bottom: 24px;
+  }
+
+  .intro-image {
+    width: 140px;
   }
 
   .input-panel {
